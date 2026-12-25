@@ -310,9 +310,9 @@ export function buildTrungareshwar(scene, ctx) {
   mb.addBox('stoneFloor', 5.6, 0.5, 5.6, HX, FL + 0.45, HZ, 0, 2.2);
   mb.addBox('red', 4.4, 3.2, 4.0, HX, FL + 2.3, HZ, 0, 2.4);
   mb.addBox('white', 4.7, 0.26, 4.3, HX, FL + 3.95, HZ, 0, 1.8);
+  mb.addCyl('white', 1.5, 1.65, 0.6, 12, HX, FL + 4.4, HZ);
   mb.addGeo('white', new THREE.SphereGeometry(1.6, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2),
     matrixAt(HX, FL + 4.7, HZ, 0));
-  mb.addCyl('white', 1.5, 1.65, 0.6, 12, HX, FL + 4.4, HZ);
   trishul(mb, HX, FL + 5.9, HZ, 0.6);
   mb.addBox('wood', 0.25, 2.1, 1.2, HX - 2.22, FL + 1.45, HZ, 0, 1.3);
   // saffron flags on the corners
