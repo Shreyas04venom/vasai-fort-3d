@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0907" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Vasai Fort — 3D Reconstruction</title>
+    <meta name="description" content="A real-time 3D reconstruction of Vasai Fort (Bassein), Maharashtra — ramparts, bastions, Portuguese churches, the Trungareshwar hill shrine and the creek." />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div id="vignette"></div>
+
+      <!-- Loading -->
+      <div id="loader">
+        <div class="loader-inner">
+          <div class="crest">✠</div>
+          <h1>VASAI FORT</h1>
+          <p class="sub">Bassein · Baçaim · Fort São Sebastião</p>
+          <div class="bar"><i id="loadbar"></i></div>
+          <p class="status" id="loadstatus">Surveying the ramparts…</p>
+          <p class="credit">19°23′N 72°49′E · Palghar, Maharashtra</p>
+        </div>
+      </div>
+
+      <!-- HUD -->
+      <div id="hud" class="hidden">
+        <div id="compass">
+          <span class="dir" id="dirn">N</span>
+          <span class="bear" id="bear">000°</span>
+        </div>
+
+        <div id="crosshair"></div>
+
+        <div id="minimap-wrap">
+          <canvas id="minimap" width="240" height="240"></canvas>
+          <div class="minimap-ring"></div>
+          <div class="minimap-label">VASAI FORT</div>
+        </div>
+
+        <div id="topbar">
+          <div class="brand">
+            <span class="brand-mark">✠</span>
+            <div>
+              <strong>VASAI FORT</strong>
+              <small id="poiLabel">Fort Precinct</small>
+            </div>
+          </div>
+          <div class="top-right">
+            <div class="modes">
+              <button data-mode="walk" class="active">WALK</button>
+              <button data-mode="fly">FLY</button>
+              <button data-mode="cinema">CINEMA</button>
+            </div>
+            <button id="menuBtn" aria-label="Sites and export">SITES</button>
+          </div>
+        </div>
+
+        <div id="rightpanel">
+          <div class="panel-title">TIME OF DAY <em id="clockLabel">16:12</em></div>
+          <input type="range" id="timeSlider" min="5.6" max="19.4" step="0.05" value="16.2" />
+          <div class="panel-row">
+            <span>VISITOR FIGURES</span>
+            <label class="switch"><input type="checkbox" id="crowdToggle" checked /><i></i></label>
+          </div>
+          <div class="panel-row">
+            <span>QUALITY</span>
+            <select id="quality">
+              <option value="high">High</option>
+              <option value="balanced" selected>Balanced</option>
+              <option value="fast">Fast</option>
+            </select>
+          </div>
+          <div class="panel-title spaced">LANDMARKS <em>click to travel</em></div>
+          <ul id="landmarks"></ul>
+          <div class="panel-title spaced">EXPORT 3D · GLB</div>
+          <div id="exportGrid">
+            <button data-export="site">FULL SITE</button>
+            <button data-export="fort">RAMPARTS</button>
+            <button data-export="buildings">CHURCHES</button>
+            <button data-export="trungareshwar">TRUNGARESHWAR</button>
+            <button data-export="vajreshwari">VAJRESHWARI</button>
+            <button data-export="roro">RORO FERRY</button>
+            <button data-export="terrain">TERRAIN</button>
+            <button data-export="nature">TREES &amp; PROPS</button>
+          </div>
+          <p id="exportStatus"></p>
+        </div>
+
+        <div id="hint">
+          <span><b>W A S D</b> move</span>
+          <span><b>MOUSE</b> look</span>
+          <span><b>SHIFT</b> run</span>
+          <span><b>SPACE</b> jump</span>
+          <span><b>F</b> fly</span>
+          <span><b>T</b> tour</span>
+          <span><b>H</b> hide UI</span>
+        </div>
+
+        <div id="enterPrompt">
+          <button id="enterBtn">CLICK TO EXPLORE</button>
+          <p>Press <b>Esc</b> to release the cursor</p>
+        </div>
+
+        <!-- touch controls -->
+        <div id="touch" class="hidden">
+          <div id="lookZone"></div>
+          <div id="stick"><i id="stickKnob"></i></div>
+          <div id="touchButtons">
+            <button id="runBtn">RUN</button>
+            <button id="jumpBtn">JUMP</button>
+            <button id="camBtn">FLY</button>
+          </div>
+        </div>
+
+        <div id="tourCaption" class="hidden"></div>
+        <div id="fps"></div>
+      </div>
+
+      <!-- landscape prompt -->
+      <div id="rotateOverlay">
+        <div class="rot-phone"><i></i></div>
+        <p>Turn your device sideways</p>
+        <span>Vasai Fort is built for landscape</span>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
