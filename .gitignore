@@ -1,0 +1,5 @@
+node_modules/
+dist/
+/freebuff-sites-build/
+.env
+.DS_Store
