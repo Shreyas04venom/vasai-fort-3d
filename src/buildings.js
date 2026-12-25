@@ -777,7 +777,7 @@ function temple(mb, flags) {
   mb.addBox('sandstone', 0.55, 4.2, 3.0, nx - 2.15, nY + 2.1, nz, 0, 2.4);
   mb.addBox('sandstone', 0.55, 4.2, 3.0, nx + 2.15, nY + 2.1, nz, 0, 2.4);
   for (const side of [-1, 1]) {
-    mb.addBox('sandstone', 0.55, 4.2, 3.0, nx + side * 2.15, nY + 2.1, nz, 0, 2.4);
+    mb.addBox('sandstone', 1.4, 4.2, 0.55, nx + side * 1.4, nY + 2.1, nz + 1.5, 0, 2.4);
   }
   mb.addBox('sandstone', 4.5, 1.5, 0.55, nx, nY + 3.4, nz + 1.5, 0, 2.2);
   mb.addBox('white', 4.8, 0.3, 3.9, nx, nY + 4.3, nz, 0, 1.8);
